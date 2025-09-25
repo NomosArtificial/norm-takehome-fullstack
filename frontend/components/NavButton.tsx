@@ -10,6 +10,7 @@ import {
   MdOutlineMenuBook,
   MdDelete,
   MdOutlineNotifications,
+  MdHistory,
 } from 'react-icons/md';
 import { IoArrowRedoOutline } from 'react-icons/io5';
 import { MdModeEdit } from 'react-icons/md';
@@ -34,6 +35,7 @@ export enum NavIconEnum {
   SAVE = 'SAVE',
   ORGANIZE = 'ORGANIZE',
   EVAL = 'EVAL',
+  HISTORY = 'HISTORY',
 }
 
 interface NavButtonProps {
@@ -78,6 +80,8 @@ function iconFromEnum(
       return <RiOrganizationChart color={color} size="26px" />;
     case NavIconEnum.EVAL:
       return <BsFileEarmarkPlayFill color={color} size="26px" />;
+    case NavIconEnum.HISTORY:
+      return <MdHistory color={color} size="26px" />;
   }
 }
 

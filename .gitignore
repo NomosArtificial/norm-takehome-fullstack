@@ -31,3 +31,19 @@ Thumbs.db
 
 # Dependency directories
 bower_components/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Package lock files
+pnpm-lock.yaml
