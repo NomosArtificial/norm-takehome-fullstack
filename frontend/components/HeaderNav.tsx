@@ -34,6 +34,9 @@ export default function HeaderNav({
 
   return (
     <Flex
+      position="sticky"
+      top="0"
+      zIndex="sticky"
       px={{ base: 4, md: 4 }}
       alignItems="center"
       bg="#FBFBFB"
@@ -71,6 +74,11 @@ export default function HeaderNav({
                   navIconEnum={NavIconEnum.HOME}
                   label="Home"
                   linkPath="/"
+                />
+                <NavButton
+                  navIconEnum={NavIconEnum.HISTORY}
+                  label="History"
+                  linkPath="/history"
                 />
                 <NavButton
                   navIconEnum={NavIconEnum.DOCUMENT}

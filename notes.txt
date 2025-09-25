@@ -1,0 +1,10 @@
+caching
+citations (breaking down by source + location)
+multi document support
+
+handling for documents longer than supported context
+breaking down sub-documents and the relationship between the main document and sub-documents
+distinct models per task
+actual db
+Pipeline + db approach vs inline startup processing
+security considerations (api limits, auth, etc)

@@ -1,0 +1,44 @@
+{# Phase 1: Document Structure Identification Template #}
+You are a document structure analyst. Your task is to analyze the following text
+and identify individual documents or sections that should be treated as separate searchable units.
+
+<input_text>
+{{ document_text }}
+</input_text>
+
+Instructions:
+1. Identify each main document/law/article as a separate unit
+2. Note the boundaries where each document starts and ends
+3. Capture the hierarchical structure within each document
+4. Each main section (law, article, chapter) should be treated as a separate document
+
+Analysis Guidelines:
+- Look for numbered sections (1., 2., 3., etc.)
+- Identify section titles and headers
+- Note where one topic ends and another begins
+- Recognize subsections within main sections (1.1, 1.2, etc.)
+- Each main law/article should be its own document unit
+
+Output a simple XML structure identifying documents:
+
+<document_structure>
+    <document id="1" title="[First Document Title]">
+        <start_marker>1. [Title]</start_marker>
+        <has_subsections>true/false</has_subsections>
+        <subsection_pattern>[e.g., "1.1, 1.2, 1.3" or describe the pattern]</subsection_pattern>
+    </document>
+    <document id="2" title="[Second Document Title]">
+        <start_marker>2. [Title]</start_marker>
+        <has_subsections>true/false</has_subsections>
+        <subsection_pattern>[pattern if applicable]</subsection_pattern>
+    </document>
+    <!-- Continue for all identified documents -->
+</document_structure>
+
+Important:
+- Each law/article/main section should be a separate <document> element
+- The id should match the document's number from the text
+- The title should be the document's title from the text
+- Note subsection patterns to help with extraction in Phase 2
+
+Return ONLY the XML structure without any additional text or explanation.

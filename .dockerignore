@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Development
+.env
+*.log
+*.sqlite
+*.db
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+documentation/
+
+# Frontend (if exists)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Testing
+test_*.py
+tests/
+pytest.ini
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# MacOS
+.DS_Store
+
+# Temporary files
+*.tmp
+temp/
+tmp/

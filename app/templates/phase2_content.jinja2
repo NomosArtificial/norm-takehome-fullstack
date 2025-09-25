@@ -1,0 +1,70 @@
+{# Phase 2: Document Content Extraction Template #}
+You are a document content extractor. Based on the document structure identified,
+extract the complete content for each document as a separate, searchable unit.
+
+<document_structure>
+{{ structure_xml }}
+</document_structure>
+
+<full_text>
+{{ document_text }}
+</full_text>
+
+Task:
+Extract the COMPLETE content for EVERY document identified in Phase 1.
+You MUST create one <document> element for EACH document listed in the structure.
+Each document should be self-contained with all its text and metadata.
+
+Extraction Guidelines:
+1. For each document identified in the structure, extract ALL its content
+2. Include the main text and ALL subsections within that document
+3. Preserve the exact wording from the original text
+4. PRESERVE NEWLINES AND PARAGRAPH BREAKS - maintain the original formatting
+5. Extract any penalties, provisions, requirements, or key information
+6. Each document should stand alone as a complete, searchable unit
+
+Output XML Format:
+
+<documents>
+    <document id="[number]" title="[title]">
+        <full_text><![CDATA[
+[Complete text of this law/article including ALL subsections, preserving exact wording and line breaks]
+        ]]></full_text>
+        <metadata>
+            <type>[law/article/section/chapter]</type>
+            <subsections_included>[List subsection numbers if any, e.g., "1.1, 1.2, 1.3"]</subsections_included>
+            <key_provisions><![CDATA[
+[Main requirements or provisions if identifiable]
+            ]]></key_provisions>
+            <penalties><![CDATA[
+[Any penalties or consequences mentioned]
+            ]]></penalties>
+        </metadata>
+    </document>
+    <document id="[number]" title="[title]">
+        <full_text><![CDATA[
+[Complete text of the next law/article]
+        ]]></full_text>
+        <metadata>
+            <!-- Metadata for this document -->
+        </metadata>
+    </document>
+    <!-- Continue for all documents -->
+</documents>
+
+Critical Instructions:
+- You MUST extract ALL documents identified in Phase 1 (e.g., if 11 laws were identified, extract all 11)
+- Each <document> must contain the COMPLETE text for that law/article
+- Use CDATA sections to preserve special characters and formatting
+- Extract text VERBATIM from the source - INCLUDING NEWLINES AND PARAGRAPH BREAKS
+- Preserve the original text structure - if subsections are on separate lines, keep them that way
+- Find each document by its start_marker from Phase 1
+- Include ALL subsections within their parent document (don't split them)
+- Continue extracting until the next document's start_marker or end of text
+- Ensure each document can stand alone for search purposes
+- If a document has no subsections, still include its complete text
+- If penalties or provisions are not clearly stated, omit those metadata fields
+
+IMPORTANT: The output MUST contain the same number of <document> elements as identified in Phase 1.
+
+Return ONLY the XML without any additional text or explanation.
